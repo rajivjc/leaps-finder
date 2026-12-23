@@ -19,7 +19,10 @@ web() {
   ( cd apps/web
     step "Web: eslint"; npm run lint
     # tsconfig pulls in .next/types, which don't exist on a fresh checkout.
-    step "Web: typegen + tsc"; npx next typegen && npx tsc --noEmit
+    # Two statements, not `a && b`: under set -e a failure on the left of && does not stop
+    # the script, so a failed typegen would silently skip tsc.
+    step "Web: typegen";  npx next typegen
+    step "Web: tsc";      npx tsc --noEmit
     step "Web: vitest"; npm test
     # Builds without Supabase env vars on purpose: the app must degrade, not fail.
     step "Web: build"; npm run build )

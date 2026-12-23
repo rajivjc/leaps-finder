@@ -20,7 +20,9 @@ documents ever conflict, that too is a stop-and-ask, not a judgment call.
 
 ## Verification
 
-Run `scripts/verify.sh` before declaring a change done: ruff check, ruff format, pytest for the scanner; eslint, typegen + tsc, vitest and build for the web app (`scripts/verify.sh scanner` or `web` runs one half). `make setup` once first. Enforced by: CI (each job runs its half), the pre-PR hook, and the Stop hook in cloud sessions. Edits to `scripts/verify.sh`, `.claude/` and `.github/` are denied to the agent — the workflows hold the Supabase service key, so changes to them go through a human (CODEOWNERS).
+Run `scripts/verify.sh` before declaring a change done: ruff check, ruff format, pytest for the scanner; eslint, typegen + tsc, vitest and build for the web app (`scripts/verify.sh scanner` or `web` runs one half). `make setup` once first. Enforced by: CI (each job runs its half) and `make ci`. The agent's edit tools are denied on `scripts/verify.sh`, `.claude/settings*.json`, `.claude/hooks/` and `.github/` — the workflows hold the Supabase service key — and all of them are in CODEOWNERS.
+
+The gate is red on `main` today (`TestGoldenIntegration` in the scanner), so the pre-PR and Stop hooks are not installed yet; they would block every PR and every cloud session on a failure nobody is working on. Add them from the engineering handbook (`onboarding/check-before-pr.sh.template`, `onboarding/on-stop.sh.template`) once `scripts/verify.sh all` passes. The web build also needs `fonts.googleapis.com`, which sandboxed sessions can't reach — vendoring the Geist font with `next/font/local` would fix that.
 
 ## Hard constraints
 

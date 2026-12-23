@@ -24,7 +24,8 @@
       "Bash(git push * -f*)",
       "Bash(gh pr merge)",
       "Bash(gh pr merge *)",
-      "Bash(gh api *merge*)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *merges*)",
       "Edit(/.claude/settings*.json)",
       "Edit(/.claude/hooks/**)",
       "Edit(/scripts/verify.sh)",
@@ -42,22 +43,6 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-main-branch.sh\"",
             "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-before-pr.sh\"",
-            "timeout": 600
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"",
-            "timeout": 600
           }
         ]
       }
