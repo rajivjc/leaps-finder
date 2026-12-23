@@ -32,6 +32,6 @@ backtest:
 web:
 	cd apps/web && npm run dev
 
-# The same gate CI and the Claude hooks run (scripts/verify.sh), so they can't drift.
+# The same gate CI runs (scripts/verify.sh), so they can't drift.
 ci:
 	bash scripts/verify.sh all

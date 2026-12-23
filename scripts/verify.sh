@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # scripts/verify.sh [scanner|web|all] — the one gate. CI runs it once per job
-# (`scanner`, `web`); the pre-PR and Stop hooks run `all`. Same script, so they
+# (`scanner`, `web`); `make ci` runs `all`. Same script, so they
 # can't drift apart. Uses scanner/.venv when present (make setup), else tools on PATH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
