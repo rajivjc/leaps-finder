@@ -18,6 +18,10 @@ documents ever conflict, that too is a stop-and-ask, not a judgment call.
   (stochastic fixture, BS delta reference values, crossing semantics) are required.
 - A partially-failed scan must report status `failed` — partial data must never look complete.
 
+## Verification
+
+Run `scripts/verify.sh` before declaring a change done: ruff check, ruff format, pytest for the scanner; eslint, typegen + tsc, vitest and build for the web app (`scripts/verify.sh scanner` or `web` runs one half). `make setup` once first. Enforced by: CI (each job runs its half), the pre-PR hook, and the Stop hook in cloud sessions. Edits to `scripts/verify.sh`, `.claude/` and `.github/` are denied to the agent — the workflows hold the Supabase service key, so changes to them go through a human (CODEOWNERS).
+
 ## Hard constraints
 
 - This is a PUBLIC repo. No secrets in code, ever — Supabase service key only in GitHub
@@ -38,3 +42,7 @@ documents ever conflict, that too is a stop-and-ask, not a judgment call.
 
 Educational/personal tooling on delayed data. The app must display "not financial advice"
 (SPEC.md §8, /about page).
+
+## What needs a human first
+
+Running `make scan`, `make refresh` or a workflow by hand against production Supabase, applying a migration to the live project, re-enabling the scheduled workflows, and merging a PR (also blocked by a deny rule).

@@ -27,14 +27,10 @@ jobs:
       - name: Install
         run: pip install -e ".[dev]"
 
-      - name: Lint
-        run: ruff check .
-
-      - name: Format check
-        run: ruff format --check .
-
-      - name: Test
-        run: pytest
+      # The one gate, the same script the pre-PR and Stop hooks run.
+      - name: Verify (ruff check, ruff format, pytest)
+        working-directory: .
+        run: bash scripts/verify.sh scanner
 
   web:
     name: Web (eslint + tsc + vitest + build)
@@ -54,22 +50,7 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
-
-      # tsconfig pulls in .next/types (LayoutProps and friends), which do not
-      # exist on a fresh checkout — generate them before typechecking.
-      - name: Typecheck
-        run: |
-          npx next typegen
-          npx tsc --noEmit
-
-      # The spec formulas that live in TypeScript rather than in the scanner:
-      # §5.5's cushion, §7's position sizing, and the null display semantics.
-      - name: Test
-        run: npm test
-
-      # Builds without Supabase env vars on purpose: the app must degrade to an
-      # unconfigured state rather than fail the build.
-      - name: Build
-        run: npm run build
+      # The one gate, the same script the pre-PR and Stop hooks run.
+      - name: Verify (eslint, typegen + tsc, vitest, build)
+        working-directory: .
+        run: bash scripts/verify.sh web

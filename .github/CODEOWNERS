@@ -1,0 +1,12 @@
+# Changes to the guardrails, the workflows (which hold the Supabase service key) and the
+# spec need the owner's review. Takes effect once branch protection on main requires it.
+/.github/                 @rajivjc
+/.claude/                 @rajivjc
+/scripts/verify.sh        @rajivjc
+/CLAUDE.md                @rajivjc
+/REVIEW.md                @rajivjc
+/SPEC.md                  @rajivjc
+/SPEC-BACKTEST.md         @rajivjc
+/supabase/migrations/     @rajivjc
+/scanner/pyproject.toml   @rajivjc
+/apps/web/package.json    @rajivjc
